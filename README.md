@@ -100,7 +100,7 @@ reemplazar los derivados de `public/marca/`.
 ```md
 ---
 title: 'Válvula de aguja'
-brand: valveco             # opcional: valveco | comfit. Sin marca, se muestra por categoría
+brand: comfit              # opcional: comfit. Sin marca, se muestra por categoría
 category: valvulas         # valvulas | racores | tuberia | instrumentacion | reguladores |
                            # muestreo | herramientas | mantenimiento
 subcategory: aguja         # una de las subcategorías de esa categoría (ver `categories` en site.ts)
@@ -128,7 +128,7 @@ Para agregar una marca, una categoría o una subcategoría, edita los arreglos `
 El build falla si un producto declara una subcategoría que no pertenece a su categoría, y el
 mensaje lista las opciones válidas.
 
-El catálogo acepta enlaces con `?categoria=valvulas&sub=solenoides&marca=valveco&q=ev220`.
+El catálogo acepta enlaces con `?categoria=valvulas&sub=solenoides&q=ev220`.
 Los enlaces viejos a `?categoria=uniones-de-golpe` y `?categoria=accesorios-tuberia` siguen
 funcionando: llevan a la categoría y subcategoría nuevas (`legacyCategories` en `site.ts`).
 
@@ -146,6 +146,13 @@ funcionando: llevan a la categoría y subcategoría nuevas (`legacyCategories` e
   con filtros (`/productos/?categoria=…`) tiene una sola URL canónica y no compite con
   ellas. Un tipo nuevo sin texto genera su página igual, con un texto básico, y la
   construcción avisa.
+- **Palabras clave.** Se generan solas en `src/lib/keywords.ts`, a partir de un
+  diccionario de sinónimos por tipo (electroválvula, ball valve, racor de compresión…) y
+  de los datos de cada ficha (material, conexión, uso, fabricante, referencia). Van a la
+  línea visible "También se conoce como" de la ficha (solo si el título dice con claridad
+  qué es el producto), a la búsqueda del catálogo, a los datos estructurados y a
+  `<meta name="keywords">`. Para mejorar los resultados se ajustan los diccionarios
+  `TERMINOS` y `POR_TITULO` de ese archivo.
 - **Resúmenes.** El `summary` de cada producto alimenta la tarjeta, la ficha y la meta
   descripción: conviene escribirlo en minúsculas normales, con el tipo de producto y un
   dato concreto, y sin copiar el texto del fabricante.

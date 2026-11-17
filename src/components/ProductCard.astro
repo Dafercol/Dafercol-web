@@ -15,6 +15,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { brandBySlug, categoryBySlug, subcategoryBySlug } from '../data/site';
+import { searchKeywords } from '../lib/keywords';
 
 interface Props {
   product: CollectionEntry<'products'>;
@@ -46,8 +47,9 @@ const norm = (s: string) =>
     .trim();
 
 // Incluye los valores de la ficha (medidas, materiales, normas): "bola 1/2" encuentra la 40G.
+// Y los sinónimos de src/lib/keywords.ts: "electroválvula" encuentra las solenoides.
 const search = norm(
-  [title, sku ?? '', brandName, categoryName, subName, summary, ...tags, ...specs.map((s) => s.value)].join(' '),
+  [title, sku ?? '', brandName, categoryName, subName, summary, ...tags, ...specs.map((s) => s.value), searchKeywords(product)].join(' '),
 );
 const eager = typeof index === 'number' && index < 6;
 ---

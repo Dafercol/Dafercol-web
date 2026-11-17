@@ -202,20 +202,33 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(90deg,#0e2548 0%,rgba(14,37,72,.82) 30%,rgba(14,37,72,.34) 100%),linear-gradient(0deg,rgba(14,37,72,.55),rgba(14,37,72,0) 60%)}
 .band .corte{width:27mm;height:17mm}
 .band .logo{position:absolute;left:14mm;top:10mm}
-.band .in{position:absolute;left:14mm;right:36mm;bottom:9mm}
+.band .in{position:absolute;left:14mm;right:36mm;bottom:7.5mm}
 .eyebrow{display:flex;align-items:center;gap:3mm;font-size:6.8pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--acero-claro)}
 .eyebrow::before{content:"";flex:none;width:9mm;height:.9mm;background:var(--acero-claro)}
 .band h2{margin-top:2.6mm;font-family:Archivo,Barlow,sans-serif;font-weight:900;font-stretch:118%;font-size:25pt;line-height:1.04;letter-spacing:-.008em}
 .band p{margin-top:2.6mm;font-size:9.4pt;line-height:1.4;color:var(--acero-claro);max-width:150mm}
-.band .all{display:inline-flex;align-items:center;gap:1.6mm;margin-top:3.4mm;padding:1.7mm 3.6mm;border-radius:1mm;border:.3mm solid rgba(211,217,224,.55);
-  font-size:7.2pt;font-weight:700;letter-spacing:.02em;color:#fff}
+/* Botón "ver toda la línea": bloque blanco sólido sobre la banda oscura, con el
+   total en grande, la acción, la dirección y una flecha en cuadro azul. */
+.band .all{display:inline-flex;align-items:center;margin-top:3.8mm;padding:1.3mm 1.3mm 1.3mm 4mm;border-radius:1.6mm;
+  background:#fff;color:var(--noche);box-shadow:0 1.4mm 5mm rgba(0,0,0,.32)}
+.all .n{font-family:Archivo,Barlow,sans-serif;font-weight:900;font-stretch:118%;font-size:15.5pt;line-height:1;color:var(--azul)}
+.all .t{display:flex;flex-direction:column;gap:.7mm;margin:0 5mm 0 3.6mm;padding-left:3.6mm;border-left:.3mm solid var(--acero-claro)}
+.all .t b{font-size:9.6pt;font-weight:700;line-height:1.1;letter-spacing:.005em}
+.all .t small{font-size:6.9pt;font-weight:500;line-height:1.1;color:var(--gris)}
+.all .ar{display:grid;place-items:center;width:9mm;height:9mm;border-radius:1.1mm;background:var(--azul);color:#fff;font-size:12pt;font-weight:700}
 /* banda corta (media página) */
 .band.sm{height:44mm}
 .band.sm .logo{left:auto;right:14mm;top:8mm}
-.band.sm .in{bottom:6.5mm;right:70mm}
+.band.sm .in{bottom:6.5mm;right:92mm}
 .band.sm h2{font-size:19pt;margin-top:2mm}
 .band.sm p{margin-top:1.8mm;font-size:8.4pt;max-width:120mm}
-.band.sm .all{position:absolute;right:-56mm;bottom:0;margin:0}
+/* A la derecha del texto y antes del corte diagonal (borde derecho a 18 mm). */
+.band.sm .all{position:absolute;right:-74mm;bottom:0;margin:0;padding:1.3mm 1.3mm 1.3mm 3.4mm}
+.band.sm .all .n{font-size:14pt}
+.band.sm .all .t{margin:0 3.6mm 0 3mm;padding-left:3mm}
+.band.sm .all .t b{font-size:8.6pt}
+.band.sm .all .t small{font-size:6.4pt}
+.band.sm .all .ar{width:8mm;height:8mm;font-size:10.5pt}
 
 /* ---- marco de foto: blanco para recortes, a sangre para fotos de ambiente ---- */
 .img{display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
@@ -337,9 +350,11 @@ function buildHtml({ site, categories, brands, pages, totalProductos }) {
     return `<div class="band${sm ? ' sm' : ''}">
       <div class="ph" style="background-image:url('film-${b.foto}.jpg');background-position:${b.encuadre}"></div>
       ${first ? LOGO(36, true) : ''}
-      <div class="in"><div class="eyebrow">Línea ${pad2(b.ci + 1)} · ${n} productos en la web</div>
+      <div class="in"><div class="eyebrow">Línea ${pad2(b.ci + 1)}</div>
         <h2${b.anchor ? ` id="cat-${b.cat.slug}"` : ''}>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p>
-        <a class="all" href="${esc(urlLinea(b.cat))}">Ver los ${n} productos →</a></div>
+        <a class="all" href="${esc(urlLinea(b.cat))}"><span class="n">${n}</span>
+          <span class="t"><b>Ver todos los productos</b><small>${esc(urlLinea(b.cat).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</small></span>
+          <span class="ar">→</span></a></div>
       ${CORTE('#ffffff')}</div>`;
   };
 
@@ -356,11 +371,9 @@ function buildHtml({ site, categories, brands, pages, totalProductos }) {
       <div class="stat"><b>${categories.length}</b><span>líneas de producto</span></div>
       <div class="stat"><b>${totalProductos.length}</b><span>productos en la web</span></div>
     </div>
-    <ol class="lines">${categories
-      .map((c, i) => {
-        const at = pages.findIndex((pg) => pg.bloques.some((b) => b.cat === c));
-        return at < 0 ? '' : `<li><a href="#cat-${c.slug}"><b>${pad2(i + 1)}</b>${esc(c.name)}<em>pág. ${pad2(at + 2)}</em></a></li>`;
-      })
+    <ol class="lines">${pages
+      .flatMap((pg, at) => pg.bloques.filter((b) => b.anchor).map((b) => ({ b, at })))
+      .map(({ b, at }) => `<li><a href="#cat-${b.cat.slug}"><b>${pad2(b.ci + 1)}</b>${esc(b.cat.name)}<em>pág. ${pad2(at + 2)}</em></a></li>`)
       .join('')}</ol>
     <div class="foot">${esc(siteHost)}</div>
     ${CORTE()}
@@ -484,9 +497,8 @@ async function main() {
   const fotos = new Set([COVER_FOTO]);
   const pages = paginas.map((pg, n) => {
     const bloques = (pg.tipo === 'doble' ? pg.bloques : [pg]).map((b) => {
-      const ci = categories.findIndex((c) => c.slug === b.categoria);
-      if (ci < 0) throw new Error(`seleccion.mjs: no existe la categoría "${b.categoria}".`);
-      const cat = categories[ci];
+      const cat = categories.find((c) => c.slug === b.categoria);
+      if (!cat) throw new Error(`seleccion.mjs: no existe la categoría "${b.categoria}".`);
       const esperados = pg.tipo === 'completa' ? [6] : [3, 4];
       if (!esperados.includes(b.productos.length))
         errores.push(`Página ${n + 2} (${cat.slug}): lleva ${b.productos.length} productos y admite ${esperados.join(' o ')}.`);
@@ -494,6 +506,8 @@ async function main() {
       fotos.add(b.foto);
       const anchor = !anclas.has(cat.slug);
       anclas.add(cat.slug);
+      // Número de línea: el orden en que aparece en el PDF, no el de site.ts.
+      const ci = [...anclas].indexOf(cat.slug);
       return {
         cat,
         ci,

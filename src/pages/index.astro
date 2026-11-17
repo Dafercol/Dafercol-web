@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CatalogFilm from '../components/CatalogFilm.astro';
 import { site, brands, categories } from '../data/site';
+import { homeKeywords } from '../lib/keywords';
 
 const all = await getCollection('products');
 const featured = all
@@ -18,7 +19,7 @@ const reasons = [
   },
   {
     title: 'Marcas de confianza',
-    text: 'Valveco, Comfit y fabricantes especializados. Producto original, con respaldo.',
+    text: 'Comfit y fabricantes especializados. Producto original, con respaldo.',
   },
   {
     title: 'Respuesta rápida',
@@ -31,7 +32,7 @@ const reasons = [
 ];
 ---
 
-<Layout title={site.name}>
+<Layout title={site.name} keywords={homeKeywords()}>
   <!--
     Precarga de la primera imagen del film (el elemento LCP del inicio). El
     imagesrcset/imagesizes deben coincidir exactamente con el <img> de

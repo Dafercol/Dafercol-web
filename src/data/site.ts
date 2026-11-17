@@ -72,12 +72,6 @@ export interface Brand {
  */
 export const brands: Brand[] = [
   {
-    slug: 'valveco',
-    name: 'Valveco',
-    description:
-      'Válvulas solenoides, de bola y mariposa, actuadores, presostatos y transmisores, manómetros, racores para tubing y accesorios sanitarios.',
-  },
-  {
     slug: 'comfit',
     name: 'Comfit',
     description: 'Válvulas de instrumentación, manifolds y monobridas, racores para tubing y accesorios para tubería.',

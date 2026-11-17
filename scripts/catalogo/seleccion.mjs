@@ -17,10 +17,28 @@
  *     son exactamente 6 tarjetas.
  *   - 'doble': dos líneas, media página cada una, con 3 o 4 `productos`.
  *
+ * Orden: racores primero (página 2), por ser el centro del negocio; luego
+ * válvulas. La portada numera las líneas en este mismo orden.
+ *
  * `foto` es un cuadro del film del inicio (src/assets/film/stop-N@2x.webp) y
  * `encuadre` su posición (background-position) dentro de la banda.
  */
 export const paginas = [
+  {
+    tipo: 'completa',
+    categoria: 'racores',
+    foto: 1,
+    encuadre: '70% 55%',
+    destacado: 'allflows-conector-recto-macho-316-ss-5000-psi-od-x-mnpt-para-tubing',
+    productos: [
+      'union-de-golpe-fig-1502',
+      'allflows-conector-codo-union-316-ss-5000-psi-od-x-od-para-tubing',
+      'uniones-para-tubo',
+      'swivel-joints',
+      'pup-joint',
+      'union-de-golpe-fig-602',
+    ],
+  },
   {
     tipo: 'completa',
     categoria: 'valvulas',
@@ -30,12 +48,12 @@ export const paginas = [
     encuadre: '60% 45%',
     destacado: 'comfit-valvula-de-bola-alta-presion-serie-chpbv',
     productos: [
-      'valveco-monva-valvula-de-bola-paso-full-ss316-npt-1000wog',
-      'valveco-abac-valvula-aguja-de-bloqueo-ss-6000-psi',
-      'valveco-abac-valvula-cheque-inoxidable-roscado-npt-6000-psi',
+      'monva-valvula-de-bola-paso-full-ss316-npt-1000wog',
+      'abac-valvula-aguja-de-bloqueo-ss-6000-psi',
+      'abac-valvula-cheque-inoxidable-roscado-npt-6000-psi',
       'comfit-valvula-de-alivio-de-presion',
       'valvulas-compuerta-gate-valve-demco-style',
-      'valveco-bray-valvula-de-mariposa-serie-30',
+      'bray-valvula-de-mariposa-serie-30',
     ],
   },
   {
@@ -45,29 +63,14 @@ export const paginas = [
     texto: 'Válvulas solenoides, actuadores eléctricos y neumáticos, y manifolds para instrumentación.',
     foto: 4,
     encuadre: '50% 40%',
-    destacado: 'valveco-danfoss-valvula-solenoide-servo-operada-ev220b-serie-6-22',
+    destacado: 'danfoss-valvula-solenoide-servo-operada-ev220b-serie-6-22',
     productos: [
-      'valveco-asco-valvulas-solenoides-de-uso-general-nc-na-2-2-serie-8210',
-      'valveco-thermoval-valvula-solenoide-n-c-bronce-npt-uso-general',
-      'valveco-festo-blch-electrovalvula-namur-5-2',
-      'valveco-valbia-actuador-electricos-1-4-de-giro-serie-85',
-      'valveco-monva-actuador-neumatico-de-simple-y-doble-efecto',
+      'asco-valvulas-solenoides-de-uso-general-nc-na-2-2-serie-8210',
+      'thermoval-valvula-solenoide-n-c-bronce-npt-uso-general',
+      'festo-blch-electrovalvula-namur-5-2',
+      'valbia-actuador-electricos-1-4-de-giro-serie-85',
+      'monva-actuador-neumatico-de-simple-y-doble-efecto',
       'comfit-manifold-3-valvulas-montaje-directo',
-    ],
-  },
-  {
-    tipo: 'completa',
-    categoria: 'racores',
-    foto: 1,
-    encuadre: '70% 55%',
-    destacado: 'union-de-golpe-fig-1502',
-    productos: [
-      'valveco-allflows-conector-recto-macho-316-ss-5000-psi-od-x-mnpt-para-tubing',
-      'valveco-allflows-conector-codo-union-316-ss-5000-psi-od-x-od-para-tubing',
-      'uniones-para-tubo',
-      'swivel-joints',
-      'pup-joint',
-      'union-de-golpe-fig-602',
     ],
   },
   {
@@ -81,7 +84,7 @@ export const paginas = [
           'tubing-en-acero-inoxidable',
           'manguera-metalica-serie-fm',
           'bridas',
-          'valveco-tubinox-codo-inoxidable-sanitario-t-304-316l-clamp-astm-a270-3a-din118',
+          'tubinox-codo-inoxidable-sanitario-t-304-316l-clamp-astm-a270-3a-din118',
         ],
       },
       {
@@ -89,10 +92,10 @@ export const paginas = [
         foto: 2,
         encuadre: '100% 20%',
         productos: [
-          'valveco-winters-manometro-calibrable-dial-4-totalmente-inoxidable-cv-1-2',
-          'valveco-danfoss-presostato-de-uso-industrial-tipo-rt',
-          'valveco-danfoss-transmisor-de-presion-ip-65-mbs-3000',
-          'valveco-danfoss-sensor-de-temperatura-pt-1-000-con-transmisor-mbt-3560',
+          'winters-manometro-calibrable-dial-4-totalmente-inoxidable-cv-1-2',
+          'danfoss-presostato-de-uso-industrial-tipo-rt',
+          'danfoss-transmisor-de-presion-ip-65-mbs-3000',
+          'danfoss-sensor-de-temperatura-pt-1-000-con-transmisor-mbt-3560',
         ],
       },
     ],
@@ -105,7 +108,7 @@ export const paginas = [
         foto: 4,
         encuadre: '80% 70%',
         productos: [
-          'valveco-genebre-valvula-reguladora-reductora-de-presion-para-agua',
+          'genebre-valvula-reguladora-reductora-de-presion-para-agua',
           'reguladores-de-presion-pilotados',
           'reguladores-de-contrapresion-pilotados',
           'reguladores-de-presion-calefactados-electricamente',
@@ -116,7 +119,7 @@ export const paginas = [
         foto: 0,
         encuadre: '30% 60%',
         productos: [
-          'valveco-filtro-en-y-de-acero-inoxidable-y-laton-para-mejor-calidad-de-fluidos',
+          'filtro-en-y-de-acero-inoxidable-y-laton-para-mejor-calidad-de-fluidos',
           'cilindros-con-dos-conexiones',
           'cilindros-con-una-conexion',
         ],
@@ -142,7 +145,7 @@ export const paginas = [
         foto: 0,
         encuadre: '75% 35%',
         productos: [
-          'valveco-danfoss-kit-de-reparacion-para-valvula-ev220-b-serie-6-22',
+          'danfoss-kit-de-reparacion-para-valvula-ev220-b-serie-6-22',
           'sellos-o-ring-para-hammer-unions',
           'wd-40',
           'desengrasante-h7',

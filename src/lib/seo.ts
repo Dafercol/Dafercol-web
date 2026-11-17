@@ -1,8 +1,8 @@
 /**
  * Reglas de SEO compartidas por las fichas de producto y las páginas de categoría.
  *
- * - Fabricante real: Valveco es un distribuidor; el fabricante (Danfoss, ASCO,
- *   Winters…) viene al inicio del título. Ese es el que va en los datos
+ * - Fabricante real: muchos productos llevan el fabricante (Danfoss, ASCO,
+ *   Winters…) al inicio del título. Ese es el que va en los datos
  *   estructurados (`brand`) y en el título para buscadores.
  * - Título para buscadores: hasta ~60 caracteres (Google corta lo demás), con el
  *   tipo de producto primero y el fabricante después.
