@@ -4,6 +4,8 @@ import type { CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { site, brandBySlug, categoryBySlug, subcategoryBySlug, whatsappLink } from '../../data/site';
+import { manufacturer, productSeoTitle, productSeoDescription, breadcrumbLd, urls } from '../../lib/seo';
+import { productKeywords, productAliases } from '../../lib/keywords';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -24,7 +26,9 @@ const { title, summary, brand, category, subcategory, image, imageFit, sku, spec
 const brandInfo = brandBySlug(brand);
 const categoryInfo = categoryBySlug(category);
 const subInfo = subcategoryBySlug(category, subcategory);
-const brandName = brandInfo?.name ?? brand;
+const brandName = brandInfo?.name ?? '';
+// Etiqueta de la ficha: la marca; los productos sin marca muestran su categoría.
+const badge = brandName || (categoryInfo?.shortName ?? category);
 
 const all = await getCollection('products');
 const others = all.filter((p) => p.id !== product.id);
@@ -37,7 +41,7 @@ const related = [
 ].slice(0, 3);
 
 const imageSrc = image ?? '/images/productos/placeholder.svg';
-const productUrl = new URL(`/productos/${product.id}`, site.url).toString();
+const productUrl = new URL(urls.product(product.id), site.url).toString();
 
 /**
  * Una sola fuente para el botón principal y la barra inferior. "Cantidad:" queda
@@ -46,35 +50,61 @@ const productUrl = new URL(`/productos/${product.id}`, site.url).toString();
  */
 const message = [
   'Hola DAFERCOL, quiero cotizar:',
-  `• ${title}${sku ? ` (Ref. ${sku})` : ''} — ${brandName}`,
+  `• ${title}${sku ? ` (Ref. ${sku})` : ''}${brandName ? ` — ${brandName}` : ''}`,
   'Cantidad: ',
   productUrl,
 ].join('\n');
 const waHref = whatsappLink(message);
 const datasheetIsLocal = !!datasheet && datasheet.startsWith('/');
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: title,
-  description: summary,
-  sku,
-  image: new URL(imageSrc, site.url).toString(),
-  brand: { '@type': 'Brand', name: brandName },
-  category: [categoryInfo?.name ?? category, subInfo?.name].filter(Boolean).join(' > '),
-  url: productUrl,
-};
+// Marca en los datos estructurados: el fabricante real (Danfoss, ASCO, Comfit…),
+// no el distribuidor. Sin fabricante conocido, se omite.
+const maker = manufacturer(product);
+// Palabras clave automáticas (src/lib/keywords.ts) y los otros nombres del producto, visibles en la ficha.
+const keywords = productKeywords(product);
+const aliases = productAliases(product);
+const catUrl = urls.category(category);
+const subUrl = urls.sub(category, subcategory);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: title,
+    description: summary,
+    sku,
+    image: new URL(imageSrc, site.url).toString(),
+    ...(maker ? { brand: { '@type': 'Brand', name: maker } } : {}),
+    category: [categoryInfo?.name ?? category, subInfo?.name].filter(Boolean).join(' > '),
+    keywords: keywords.join(', '),
+    url: productUrl,
+  },
+  breadcrumbLd([
+    { name: 'Inicio', url: '/' },
+    { name: 'Productos', url: '/productos/' },
+    { name: categoryInfo?.name ?? category, url: catUrl },
+    ...(subInfo ? [{ name: subInfo.name, url: subUrl }] : []),
+    { name: title, url: urls.product(product.id) },
+  ]),
+];
 ---
 
-<Layout title={title} description={summary} image={image} jsonLd={jsonLd}>
+<Layout
+  title={title}
+  fullTitle={productSeoTitle(product)}
+  description={productSeoDescription(product)}
+  image={image}
+  ogType="product"
+  jsonLd={jsonLd}
+  keywords={keywords}
+>
   <section class="section product">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Ruta de navegación">
         <ol>
           <li><a href="/">Inicio</a></li>
           <li><a href="/productos">Productos</a></li>
-          <li><a href={`/productos?categoria=${category}`}>{categoryInfo?.name ?? category}</a></li>
-          {subInfo && <li><a href={`/productos?categoria=${category}&sub=${subcategory}`}>{subInfo.name}</a></li>}
+          <li><a href={catUrl}>{categoryInfo?.name ?? category}</a></li>
+          {subInfo && <li><a href={subUrl}>{subInfo.name}</a></li>}
           <li aria-current="page">{title}</li>
         </ol>
       </nav>
@@ -93,11 +123,18 @@ const jsonLd = {
 
         <div class="product__info">
           <div class="product__meta">
-            <span class="badge">{brandName}</span>
+            <span class="badge">{badge}</span>
             {sku && <span class="product__sku">Ref. <span class="mono">{sku}</span></span>}
           </div>
           <h1>{title}</h1>
           <p class="lead product__summary">{summary}</p>
+          {
+            aliases.length > 0 && (
+              <p class="product__aka">
+                <span>También se conoce como</span> {aliases.join(' · ')}
+              </p>
+            )
+          }
 
           <div class="product__actions">
             <a class="btn btn-whatsapp" href={waHref} target="_blank" rel="noopener">
@@ -321,6 +358,23 @@ const jsonLd = {
 
   .product__summary {
     margin-bottom: 0;
+  }
+
+  /* Otros nombres del producto: ayudan a quien lo busca con otra palabra. */
+  .product__aka {
+    margin: var(--space-3) 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+
+  .product__aka span {
+    color: var(--color-text-3);
+    font-weight: 600;
+  }
+
+  .product__aka span::after {
+    content: ':';
   }
 
   .product__actions {
